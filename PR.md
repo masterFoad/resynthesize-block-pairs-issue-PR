@@ -4,7 +4,7 @@ This adds a private pass, `_ResynthesizeBlockPairs`, to the `post_optimization` 
 
 ![Block-pair resynthesis explainer](https://raw.githubusercontent.com/masterFoad/resynthesize-block-pairs-issue-PR/main/gifs/block_pairs_explainer_1_three_acts.gif)
 
-The pass inserts two gates that cancel each other after the first block and tries to push one of them through the gates in between. If it gets through, each block absorbs one. Details are in the [slides](https://github.com/masterFoad/resynthesize-block-pairs-issue-PR/blob/main/pdfs/block_pair_resynthesis_overview.pdf) and the [math write-up](https://github.com/masterFoad/resynthesize-block-pairs-issue-PR/blob/main/pdfs/block_pair_resynthesis_complete_math_v4.pdf).
+The pass inserts two gates that cancel each other after the first block and tries to push one of them through the gates in between. If it gets through, each block absorbs one. Details are in the [slides](https://github.com/masterFoad/resynthesize-block-pairs-issue-PR/blob/main/pdfs/block_pair_resynthesis_overview.pdf) and the [mathematical formulation](https://github.com/masterFoad/resynthesize-block-pairs-issue-PR/blob/main/pdfs/block_pair_resynthesis_complete_math_v4.pdf).
 
 ### Benchmarks
 
