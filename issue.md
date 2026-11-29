@@ -9,10 +9,6 @@ The idea is to insert two gates that cancel each other after the first block. If
 
 On [benchpress-compare](https://github.com/AI-native-Systems-Research/benchpress-compare), this gave 9.9% fewer two-qubit gates and 10.8% lower two-qubit depth. Transpile time increased by 37.2% overall, and by 26.7% for large circuits.
 
-![Two-qubit gate count and depth change](https://raw.githubusercontent.com/masterFoad/resynthesize-block-pairs-issue-PR/main/images/N2_D2_change_by_slice.png)
-
-![Transpile time change](https://raw.githubusercontent.com/masterFoad/resynthesize-block-pairs-issue-PR/main/images/runtime_change.png)
-
 ### AI disclosure
 
 I developed this as part of IBM Research's Spotlights project on AI-native software optimization. I used Claude Code and OpenAI Codex to develop, test and review the implementation.
