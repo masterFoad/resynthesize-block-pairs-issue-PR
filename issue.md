@@ -14,7 +14,7 @@ Here `C` is the CX count of a block's synthesis. In the example above, six two-q
 
 I'd add it as a public pass, `ResynthesizeBlockPairs`, that users add themselves, as the `post_optimization` stage of a preset pass manager.
 
-On [benchpress-compare](https://github.com/AI-native-Systems-Research/benchpress-compare), running the pass as the `post_optimization` stage of levels 2 and 3 gave 9.9% fewer two-qubit gates and 10.8% lower two-qubit depth. Transpile time increased by 37.2% overall, and by 26.7% for large circuits.
+On [benchpress-compare](https://github.com/AI-native-Systems-Research/benchpress-compare), running the pass as the `post_optimization` stage of levels 2 and 3 gave 10.4% fewer two-qubit gates and 11.4% lower two-qubit depth. Transpile time increased by 37.3% overall, and by 27.1% for large circuits.
 
 ### AI disclosure
 

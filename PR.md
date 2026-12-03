@@ -38,7 +38,7 @@ The last two CX gates commute, so the last one can join the SWAP, and the pass s
 
 ### Benchmarks
 
-On [benchpress-compare](https://github.com/AI-native-Systems-Research/benchpress-compare), running the pass as the `post_optimization` stage of levels 2 and 3 gives 9.9% fewer two-qubit gates and 10.8% lower two-qubit depth. Transpile time increases by 37.2% overall, and by 26.7% for large circuits. 
+On [benchpress-compare](https://github.com/AI-native-Systems-Research/benchpress-compare), running the pass as the `post_optimization` stage of levels 2 and 3 gives 10.4% fewer two-qubit gates and 11.4% lower two-qubit depth. Transpile time increases by 37.3% overall, and by 27.1% for large circuits. 
 
 ![Two-qubit gate count and depth change](https://raw.githubusercontent.com/masterFoad/resynthesize-block-pairs-issue-PR/main/images/N2_D2_change_by_slice.png)
 
