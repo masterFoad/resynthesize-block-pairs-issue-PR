@@ -10,6 +10,8 @@ C(B') + C(P') < C(B) + C(P)
 
 Here `C` is the CX count of a block's `TwoQubitBasisDecomposer` synthesis. If more than one rewrite is possible, the cheapest is used. Details are in the [slides](https://github.com/masterFoad/resynthesize-block-pairs-issue-PR/blob/main/pdfs/block_pair_resynthesis_overview.pdf) and the [mathematical formulation](https://github.com/masterFoad/resynthesize-block-pairs-issue-PR/blob/main/pdfs/block_pair_resynthesis_complete_math_v4.pdf).
 
+The pass was not written from a paper. The closest paper is R. R. Tucci, ["Simplifying Quantum Circuits via Circuit Invariants and Dressed CNOTs"](https://arxiv.org/abs/quant-ph/0606061) (2006). It uses the same helper gate, which it calls a dressed CNOT, and the same move: insert two of them and pass one across a neighboring gate. The paper shows this for small three-qubit circuits. The pass applies it automatically to any circuit.
+
 ### Usage
 
 The `post_optimization` stage of a preset pass manager is empty by default. Adding the pass there runs it once, after the preset's optimization loop:
