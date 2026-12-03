@@ -12,8 +12,9 @@ C(B') + C(P') < C(B) + C(P)
 
 Here `C` is the CX count of a block's synthesis. In the example above, six two-qubit gates become four. Details are in the [slides](https://github.com/masterFoad/resynthesize-block-pairs-issue-PR/blob/main/pdfs/block_pair_resynthesis_overview.pdf) and the [mathematical formulation](https://github.com/masterFoad/resynthesize-block-pairs-issue-PR/blob/main/pdfs/block_pair_resynthesis_complete_math_v4.pdf).
 
+I'd add it as a public pass, `ResynthesizeBlockPairs`, that users add themselves, as the `post_optimization` stage of a preset pass manager.
 
-On [benchpress-compare](https://github.com/AI-native-Systems-Research/benchpress-compare), this gave 9.9% fewer two-qubit gates and 10.8% lower two-qubit depth. Transpile time increased by 37.2% overall, and by 26.7% for large circuits.
+On [benchpress-compare](https://github.com/AI-native-Systems-Research/benchpress-compare), running the pass as the `post_optimization` stage of levels 2 and 3 gave 9.9% fewer two-qubit gates and 10.8% lower two-qubit depth. Transpile time increased by 37.2% overall, and by 26.7% for large circuits.
 
 ### AI disclosure
 

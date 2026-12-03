@@ -1,6 +1,4 @@
-Fixes #NNNNN
-
-This adds a private pass, `_ResynthesizeBlockPairs`, to the `post_optimization` stage at optimization levels 2 and 3. It resynthesizes two two-qubit blocks on the same qubit pair together, across the gates on other pairs that sit between them. 
+This adds a public pass, `ResynthesizeBlockPairs`, to `qiskit.transpiler.passes`. It resynthesizes two two-qubit blocks on the same qubit pair together, across the gates on other pairs that sit between them. The preset pass managers do not run it, so users add it themselves, as the preset's `post_optimization` stage.
 
 ![Block-pair resynthesis explainer](https://raw.githubusercontent.com/masterFoad/resynthesize-block-pairs-issue-PR/main/gifs/block_pairs_explainer_1_three_acts.gif)
 
@@ -12,9 +10,35 @@ C(B') + C(P') < C(B) + C(P)
 
 Here `C` is the CX count of a block's `TwoQubitBasisDecomposer` synthesis. If more than one rewrite is possible, the cheapest is used. Details are in the [slides](https://github.com/masterFoad/resynthesize-block-pairs-issue-PR/blob/main/pdfs/block_pair_resynthesis_overview.pdf) and the [mathematical formulation](https://github.com/masterFoad/resynthesize-block-pairs-issue-PR/blob/main/pdfs/block_pair_resynthesis_complete_math_v4.pdf).
 
+### Usage
+
+The `post_optimization` stage of a preset pass manager is empty by default. Adding the pass there runs it once, after the preset's optimization loop:
+
+```python
+from qiskit import QuantumCircuit
+from qiskit.transpiler import PassManager, generate_preset_pass_manager
+from qiskit.transpiler.passes import ResynthesizeBlockPairs
+
+# A SWAP written as three CX, then two CX that share a control qubit.
+circuit = QuantumCircuit(3)
+circuit.cx(1, 0)
+circuit.cx(0, 1)
+circuit.cx(1, 0)
+circuit.cx(0, 2)
+circuit.cx(0, 1)
+
+manager = generate_preset_pass_manager(optimization_level=3, basis_gates=["u", "cx"])
+print(manager.run(circuit).count_ops()["cx"])  # 5
+
+manager.post_optimization = PassManager([ResynthesizeBlockPairs(basis_gates=["u", "cx"])])
+print(manager.run(circuit).count_ops()["cx"])  # 3
+```
+
+The last two CX gates commute, so the last one can join the SWAP, and the pass saves two CX.
+
 ### Benchmarks
 
-On [benchpress-compare](https://github.com/AI-native-Systems-Research/benchpress-compare), this gives 9.9% fewer two-qubit gates and 10.8% lower two-qubit depth. Transpile time increases by 37.2% overall, and by 26.7% for large circuits.
+On [benchpress-compare](https://github.com/AI-native-Systems-Research/benchpress-compare), running the pass as the `post_optimization` stage of levels 2 and 3 gives 9.9% fewer two-qubit gates and 10.8% lower two-qubit depth. Transpile time increases by 37.2% overall, and by 26.7% for large circuits. 
 
 ![Two-qubit gate count and depth change](https://raw.githubusercontent.com/masterFoad/resynthesize-block-pairs-issue-PR/main/images/N2_D2_change_by_slice.png)
 
@@ -22,7 +46,7 @@ On [benchpress-compare](https://github.com/AI-native-Systems-Research/benchpress
 
 ### Validation
 
-A [validation run](https://github.com/AI-native-Systems-Research/qiskit-resynthesize-block-pairs-validation/blob/main/README.md) compiles each circuit with and without this change and checks that the unitary is the same, within `1e-10`. All 522 cases passed. The [script](https://github.com/AI-native-Systems-Research/qiskit-resynthesize-block-pairs-validation/blob/main/test_block_pairs.py) is in the same repo.
+A [validation run](https://github.com/AI-native-Systems-Research/qiskit-resynthesize-block-pairs-validation/blob/main/README.md) compiles each circuit at optimization levels 2 and 3, with and without the pass as the `post_optimization` stage, and checks that the unitary is the same, within `1e-10`. All 522 cases passed. The [script](https://github.com/AI-native-Systems-Research/qiskit-resynthesize-block-pairs-validation/blob/main/test_block_pairs.py) is in the same repo.
 
 ### AI/LLM disclosure
 
